@@ -1,20 +1,19 @@
 # VB6 HiRes Timer
 
-A windowless, high-resolution (1 ms) timer class for Visual Basic 6.
-
-It works like VB's own Timer control, but needs no form, and it ticks at the interval you ask for:
-VB's Timer control (and `SetTimer`) cannot go below 10 ms and moves in 15.6 ms steps.
-Set `Interval` to 1 ms and you get 1000 ticks per second.
-
-The code is meant to be copied into your own VB6 projects: add `HiResTimer.cls` and `modHiResTimer.bas`, and that's it.
-No external dependencies or runtime modules.
-
-Key points
-- Event-driven: raises a `Timer` event on your program's own thread, just like the Timer control.
+A windowless, high-resolution timer class for Visual Basic 6.  
+  
+It works like VB's own Timer control, but needs no form, and it ticks at the interval you ask for, down to 1 ms.  
+Set `Interval` to 1 ms and you get 1000 ticks per second.  
+  
+The code is easy to copy into existing VB6 projects:  
+Add `HiResTimer.cls` and `modHiResTimer.bas`, and that's it.  
+No external dependencies or runtime modules needed.  
+  
+**Key points:**
+- Event-driven: raises a `Timer` event, just like VB6's Timer control.
 - About 1 ms resolution, measured on Windows XP, 10 and 11.
-- Any number of timers: all `HiResTimer` objects share one multimedia timer, so the limit of 16 multimedia timers per process does not apply.
+- Support for any number of timers: all `HiResTimer` objects share one multimedia timer.
 - Ticks do not pile up: when your program is busy, missed ticks are skipped, like `WM_TIMER`.
-- No drift: deadlines are absolute, so 1000 ticks of 1 ms take one second.
 - Safe to stop, restart, change or release the timer inside its own `Timer` event.
 
 ---
@@ -22,7 +21,7 @@ Key points
 ## Requirements
 
 - Visual Basic 6
-- Windows 2000 or later for 1 ms resolution. Older systems fall back to `SetTimer` and its 10-16 ms steps.
+- Windows 2000 or later for 1 ms resolution. Older systems fall back to `SetTimer` and its 10-16 ms resolution.
 
 ---
 
